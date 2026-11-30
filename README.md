@@ -393,37 +393,4 @@ The application is an educational project running on a local Flask development s
 Through this project we learned how database permissions, authentication and encrypted connections work together. We divided the work into MariaDB, backend and frontend development and combined the components into one university portal. Testing both allowed and forbidden operations helped us understand what each security control actually protects.
 
 
-## 11. Assessment and review
 
-### Professor feedback
-
-| Original feedback | Correction | Files | Verification and actual outcome | Status |
-|---|---|---|---|---|
-| Running deny_tests.sql as root returned portal records | The old entry point stops safely. A Python runner authenticates separately for each named account, verifies the active role and asserts exact results. A separate auditor verifies the explicit exception | deny_tests.sql, test_deny.py, roles.sql, deny.sql, provision_accounts.py | Fresh 13.1.1 instance. Auditor saw the schema GRANT and table DENY. All 14 operations matched, including 1142 for the demo account reading app_users | Resolved |
-| First README line lacked the project area and official link | Heading names Area 5 and links to the matching MariaDB Foundation assignment | README.md | Compared the published assignment text with the supplied screenshot and checked the first line | Resolved |
-| Preserve the findings and limitations | Kept those sections, distinguished historical screenshots from fresh evidence and documented the shared-account boundary | README.md, screenshots/ | Nine local PNG references, including the new browser capture | Resolved |
-
-### Assignment compliance
-
-| Criterion | Initial audit | Final evidence | Assessment |
-|---|---|---|---|
-| Access-control depth | Partial. Roles and DENY existed, but the role test could run as root and the Flask roster was unscoped | Four direct SQL roles tested, backend privileges restricted, scope derived from active portal identity | Demonstrated |
-| Authentication depth | Partial. Prior CLI PARSEC success and a native-password Flask configuration | Fresh PARSEC backend authenticated through Connector/Python, secret supplied at runtime, four portal logins | Demonstrated |
-| Security-test execution | Partial. Comments described expected failures and several API routes were missing | Error-coded SQL, password-policy, integrity, Flask and browser checks executed | Demonstrated |
-| TLS execution | Partial. Historical cipher and rejection evidence | TLS 1.3 with positive control, plaintext rejection, wrong fingerprint and unrelated CA rejection | Demonstrated |
-| Fresh-server reproducibility | Missing linked assignments, dependencies, assets and usable setup sequence | Fresh virtual environment and empty Windows MariaDB data directory, seeded accounts and functioning dashboards | Demonstrated on Windows 13.1.1 |
-| Documentation | Partial. Good historical findings, incomplete setup and screenshot paths | First-line assignment link, installation order, identity-specific tests, actual results and remaining boundaries | Demonstrated |
-
-### Change summary
-
-| Files | Review focus |
-|---|---|
-| schema.sql, sample_data.sql | Course assignments, unique registrations and final grades, grade bounds and reproducible sample joins |
-| roles.sql, deny.sql, deny_tests.sql, test_deny.py, provision_accounts.py | Least privilege, role membership, policy audit and fail-closed SQL test entry point |
-| db.py, app.py, scripts/seed_demo_users.py | Runtime secret handling, verified TLS, port check, distinct provisioning identity, scoped queries, sessions and grade edits |
-| index.html, style.css, script.js, dashboard.html, role-dashboard.js | Login assets, role redirects, shared dashboard rendering, error states and admin grade editor |
-| requirements.txt, .gitignore, test_tls.py, check_transport.py, check_integrity.py, check_password_policy.py | Pinned dependencies, private-file exclusions and reproducible database checks |
-| check_portal.py, test_portal.py, check_browser.py | Live Flask, offline regression and Edge coverage |
-| README.md, screenshots/ | Setup, findings, assessment tables, seven restored historical images and one new student grades capture |
-
-For a presentation, use the schema-wide SELECT plus the app_users exception to explain DENY. Use the two different student grade lists to explain Flask's responsibility for row filtering. Use the successful TLS connection followed by the same account's plaintext and certificate failures to distinguish encryption, enforcement and server verification.
